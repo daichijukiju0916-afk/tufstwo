@@ -1,0 +1,31 @@
+
+<html lang="ja">
+  <head>
+   <link rel="stylesheet" type="text/css" href="stylesheets/index.css">
+  </head>
+ <div class="box">
+  
+<h1>東京外国語大学オセロサークル</h1>
+  
+ <div class=content>
+  <h3>一覧ページ</h3>
+  <%= link_to "新規投稿へ", new_tweet_path %>
+  <br>
+  <% if user_signed_in? %>
+  <%= link_to "マイページへ", user_path(current_user.id) %>
+  <% end %>
+  <br>
+  <%= link_to "おすすめ定石診断へ", new_perfume_path %>
+ </div>
+</div>
+  <% @tweets.each do |t| %>
+    <div class="tweet">
+    <% if t.image.attached? %>
+            <%= image_tag t.image, size: '250x200'%>
+        <% end %>
+      <%= t.title%>
+      <%= t.honbun %>
+      <%= t.user.email %> 
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,22 @@
+<h1>東京外国語大学オセロサークル</h1>
+<h3>新規投稿ページ</h3>
+<%= form_for @tweet do |f| %>
+
+
+
+  <div class="field">
+    <%= f.label :タイトル  %>
+    <%= f.text_area :honbun, :size => "30x2" %>
+  </div>
+<div class="field">
+    <%= f.label :本文  %>
+    <%= f.text_area :title, :size => "30x2" %>
+  </div>
+  <div class="field">
+    <%= f.label :image %>
+    <%= f.file_field :image %>
+  </div>
+  <%= f.submit "投稿する" %>
+  <% end %>
+
+<%= link_to "一覧に戻る", tweets_path %>
